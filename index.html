@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Manager</title>
+    <meta name="description" content="A small accessible task manager with add, delete and mark-complete features." />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app" id="app">
+                <header class="header">
+                        <div>
+                                <h1>Task Manager</h1>
+                                <p class="small">Add tasks, mark them complete, or delete them. Changes are saved locally.</p>
+                        </div>
+                        <div>
+                            <button id="themeToggle" class="btn" aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
+                                <span class="visually-hidden">Toggle theme</span>
+                                <!-- moon icon (dark) -->
+                                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <!-- sun icon (light) -->
+                                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12h-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12H3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.66 6.34l-1.41 1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.75 16.25l-1.41 1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.66 17.66l-1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.75 7.75L6.34 6.34" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                </header>
+
+        <main>
+            <section aria-labelledby="new-task-heading" class="task-entry">
+                    <h2 id="new-task-heading" class="visually-hidden">Create a new task</h2>
+                    <form id="taskForm" class="task-form" aria-describedby="form-desc">
+                        <label for="taskInput" class="visually-hidden">Task description</label>
+                        <input id="taskInput" name="task" type="text" placeholder="e.g., Buy groceries" required maxlength="200" aria-required="true" />
+                        <button class="btn primary" type="submit">Add</button>
+                    </form>
+                    <p id="form-desc" class="form-desc">Enter a task and press Enter or click Add.</p>
+                    <div id="inputError" class="small error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+            </section>
+
+                    <section aria-labelledby="tasks-heading" class="tasks">
+                                    <h2 id="tasks-heading">Your tasks</h2>
+                                    <p id="count" class="count" aria-live="polite"></p>
+
+                                    <div class="filters" role="toolbar" aria-label="Filter tasks">
+                                        <button class="btn filter-btn" data-filter="all" aria-pressed="true">All</button>
+                                        <button class="btn filter-btn" data-filter="active" aria-pressed="false">Active</button>
+                                        <button class="btn filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                                    </div>
+
+                                    <ul id="taskList" class="task-list" role="list"></ul>
+                            </section>
+        </main>
+
+        <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+        <footer class="footer">Made with care — accessible and responsive.</footer>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html> 
